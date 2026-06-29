@@ -2,8 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// Caminho para o arquivo de dados
-const DATA_PATH = path.join(__dirname, 'homebrew-data.json');
+// Usando /tmp que é o único diretório com permissão de escrita no Netlify
+const DATA_PATH = '/tmp/homebrew-data.json';
 
 // Função para ler os dados
 function readData() {
@@ -15,6 +15,7 @@ function readData() {
   } catch (e) {
     console.error('Erro ao ler dados:', e);
   }
+  // Se não existir, retorna dados vazios
   return { homebrew: [] };
 }
 
@@ -37,7 +38,7 @@ exports.handler = async (event, context) => {
     'Content-Type': 'application/json',
   };
 
-  // Responder preflight requests
+  // Responder preflight requests (CORS)
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers, body: '' };
   }
@@ -56,10 +57,12 @@ exports.handler = async (event, context) => {
   // POST - Adicionar novo homebrew
   if (event.httpMethod === 'POST') {
     try {
+      console.log('📥 POST recebido');
       const newItem = JSON.parse(event.body);
+      
       if (!data.homebrew) data.homebrew = [];
       
-      // Verificar se já existe com esse nome
+      // Verificar se já existe
       const exists = data.homebrew.some(h => h.nome === newItem.nome);
       if (exists) {
         return {
@@ -71,13 +74,18 @@ exports.handler = async (event, context) => {
       
       data.homebrew.push(newItem);
       
-      if (writeData(data)) {
+      // Tenta salvar
+      const saved = writeData(data);
+      
+      if (saved) {
+        console.log('✅ Homebrew salvo com sucesso!');
         return {
           statusCode: 201,
           headers,
           body: JSON.stringify(newItem)
         };
       } else {
+        console.error('❌ Falha ao salvar dados');
         return {
           statusCode: 500,
           headers,
@@ -85,10 +93,11 @@ exports.handler = async (event, context) => {
         };
       }
     } catch (e) {
+      console.error('❌ Erro no POST:', e);
       return {
         statusCode: 400,
         headers,
-        body: JSON.stringify({ error: 'Dados inválidos.' })
+        body: JSON.stringify({ error: 'Dados inválidos: ' + e.message })
       };
     }
   }
@@ -97,6 +106,8 @@ exports.handler = async (event, context) => {
   if (event.httpMethod === 'DELETE') {
     try {
       const { nome } = JSON.parse(event.body);
+      console.log('🗑️ Deletando:', nome);
+      
       const index = data.homebrew.findIndex(h => h.nome === nome);
       if (index === -1) {
         return {
@@ -107,7 +118,9 @@ exports.handler = async (event, context) => {
       }
       data.homebrew.splice(index, 1);
       
-      if (writeData(data)) {
+      const saved = writeData(data);
+      
+      if (saved) {
         return {
           statusCode: 200,
           headers,
@@ -121,6 +134,7 @@ exports.handler = async (event, context) => {
         };
       }
     } catch (e) {
+      console.error('❌ Erro no DELETE:', e);
       return {
         statusCode: 400,
         headers,
