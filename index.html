@@ -1998,7 +1998,7 @@
         <div class="fs-pe-turno-card">
           <div>
             <div class="fs-pe-turno-label">PE por Turno</div>
-            <div class="fs-pe-turno-sub">1 + 1 a cada 10% NEX (a partir de 10%)</div>
+            <div class="fs-pe-turno-sub">1 + (NEX/5) - 1</div>
           </div>
           <div class="fs-pe-turno-val" id="fs-pe-turno">1</div>
         </div>
@@ -2496,7 +2496,7 @@ const PERICIAS_DEF = [
 
 const PATENTES = ['Mundano', 'Recruta', 'Operador', 'Agente Especial', 'Oficial de Operações', 'Agente de Elite'];
 
-// ORIGENS (reduzidas para caber)
+// ORIGENS
 const ORIGENS_DEF = [
   { nome: 'Vítima', pericias: ['Reflexos', 'Vontade'], habNome: 'Cicatrizes Psicológicas', habDesc: 'Você recebe +1 de Sanidade para cada 5% de NEX.', lore: 'Em algum momento de sua vida você encontrou o Paranormal. A experiência foi traumática, mas você decidiu lutar para impedir que outros inocentes passem pelo mesmo.' },
   { nome: 'Universitário', pericias: ['Atualidades', 'Investigação'], habNome: 'Dedicação', habDesc: 'Você recebe +1 PE, e mais 1 PE adicional a cada NEX ímpar. Seu limite de PE por turno aumenta em 1.', lore: 'Você era aluno de uma faculdade e acabou descobrindo algo — talvez um livro amaldiçoado na antiga biblioteca do campus. Foi convocado pela Ordem.' },
@@ -2541,7 +2541,7 @@ function getCurrentAgente() {
 }
 
 // ══════════════════════════════════════════
-//  CLASS STATS - CORRIGIDO!
+//  CLASS STATS
 // ══════════════════════════════════════════
 function getClasseStats(classe) {
   const map = {
@@ -2631,23 +2631,22 @@ function recalculateStats() {
 // ══════════════════════════════════════════
 //  PE POR TURNO - CORRIGIDO!
 //  ══════════════════════════════════════════
-//  0% = 1 | 5% = 1 | 10% = 2 | 15% = 2 | 20% = 3 | 25% = 3 | 30% = 4
+//  0% = 1 | 5% = 1 | 10% = 2 | 15% = 3 | 20% = 4 | 25% = 5 | 30% = 6
+//  35% = 7 | 40% = 8 | 45% = 9 | 50% = 10 | 55% = 11 | 60% = 12
+//  65% = 13 | 70% = 14 | 75% = 15 | 80% = 16 | 85% = 17 | 90% = 18 | 95% = 19 | 99% = 20
 // ══════════════════════════════════════════
 function updateNexDisplay(nex) {
   document.getElementById('fs-nex-val').textContent = nex;
   
-  // PE por turno:
-  // 0% = 1
-  // 5% = 1
-  // 10% = 2
-  // 15% = 2
-  // 20% = 3
-  // 25% = 3
-  // 30% = 4
-  let pePorTurno = 1;
-  if (nex >= 5) {
-    pePorTurno = 1 + Math.floor((nex - 5) / 10);
+  // PE por turno = 1 + Math.floor((nex - 5) / 5) para nex >= 10, senão 1
+  // Ou seja: Math.ceil(nex / 5) para nex >= 10, senão 1
+  let pePorTurno;
+  if (nex < 10) {
+    pePorTurno = 1;
+  } else {
+    pePorTurno = Math.ceil(nex / 5);
   }
+  
   document.getElementById('fs-pe-turno').textContent = pePorTurno;
   document.getElementById('fs-ritual-dt').textContent = 12 + Math.floor(nex / 5);
 }
@@ -2671,7 +2670,7 @@ function selectNex(val) {
 }
 
 // ══════════════════════════════════════════
-//  SAVE AGENTE - CORRIGIDO!
+//  SAVE AGENTE
 // ══════════════════════════════════════════
 function saveAgente() {
   const nome = document.getElementById('tf-personagem').value.trim();
@@ -2869,7 +2868,7 @@ document.querySelectorAll('.overlay').forEach(el => {
 });
 
 // ══════════════════════════════════════════
-//  STEPPER (resumido)
+//  STEPPER
 // ══════════════════════════════════════════
 function resetAgenteStepper() {
   state.currentStep = 1;
@@ -3095,7 +3094,7 @@ async function deleteHomebrew(nome) {
 }
 
 // ══════════════════════════════════════════
-//  TOGGLE HB FIELDS (resumido)
+//  TOGGLE HB FIELDS
 // ══════════════════════════════════════════
 function toggleHBFields() {
   const type = document.getElementById('hb-type');
@@ -3350,7 +3349,7 @@ function toggleNexPicker() {
 }
 
 // ══════════════════════════════════════════
-//  FICHA FUNCTIONS (resumidas)
+//  FICHA FUNCTIONS
 // ══════════════════════════════════════════
 
 function openFicha(id) {
