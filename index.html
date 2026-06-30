@@ -1998,7 +1998,7 @@
         <div class="fs-pe-turno-card">
           <div>
             <div class="fs-pe-turno-label">PE por Turno</div>
-            <div class="fs-pe-turno-sub">1 + 1 a cada 10% NEX</div>
+            <div class="fs-pe-turno-sub">1 + 1 a cada 10% NEX (a partir de 10%)</div>
           </div>
           <div class="fs-pe-turno-val" id="fs-pe-turno">1</div>
         </div>
@@ -2587,10 +2587,10 @@ function recalculateStats() {
   const vig = a.atributos.vigor || 1;
   const pre = a.atributos.presenca || 1;
   
-  // PV: base + (vigor) + (pvPorNex * nexLevels) + (vigor * nexLevels)
+  // PV: base + (vigor * pvPorAttr) + (pvPorNex * nexLevels) + (vigor * nexLevels)
   const pvMax = stats.pvBase + (vig * stats.pvPorAttr) + (stats.pvPorNex * nexLevels) + (vig * nexLevels);
   
-  // PE: base + (presenca) + (pePorNex * nexLevels) + (presenca * nexLevels)
+  // PE: base + (presenca * pePorAttr) + (pePorNex * nexLevels) + (presenca * nexLevels)
   const peMax = stats.peBase + (pre * stats.pePorAttr) + (stats.pePorNex * nexLevels) + (pre * nexLevels);
   
   // Sanidade: base + (sanPorNex * nexLevels)
@@ -2630,13 +2630,24 @@ function recalculateStats() {
 
 // ══════════════════════════════════════════
 //  PE POR TURNO - CORRIGIDO!
+//  ══════════════════════════════════════════
+//  0% = 1 | 5% = 1 | 10% = 2 | 15% = 2 | 20% = 3 | 25% = 3 | 30% = 4
 // ══════════════════════════════════════════
 function updateNexDisplay(nex) {
   document.getElementById('fs-nex-val').textContent = nex;
   
-  // PE por turno: 0%=1, 5%=1, 10%=2, 15%=2, 20%=3, 25%=3, 30%=4...
-  // Fórmula: 1 + Math.floor(nex / 10)
-  const pePorTurno = 1 + Math.floor(nex / 10);
+  // PE por turno:
+  // 0% = 1
+  // 5% = 1
+  // 10% = 2
+  // 15% = 2
+  // 20% = 3
+  // 25% = 3
+  // 30% = 4
+  let pePorTurno = 1;
+  if (nex >= 5) {
+    pePorTurno = 1 + Math.floor((nex - 5) / 10);
+  }
   document.getElementById('fs-pe-turno').textContent = pePorTurno;
   document.getElementById('fs-ritual-dt').textContent = 12 + Math.floor(nex / 5);
 }
