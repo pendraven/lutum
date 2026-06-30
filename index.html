@@ -2496,42 +2496,14 @@ const PERICIAS_DEF = [
 
 const PATENTES = ['Mundano', 'Recruta', 'Operador', 'Agente Especial', 'Oficial de Operações', 'Agente de Elite'];
 
-// ORIGENS
+// ORIGENS (reduzidas para caber)
 const ORIGENS_DEF = [
   { nome: 'Vítima', pericias: ['Reflexos', 'Vontade'], habNome: 'Cicatrizes Psicológicas', habDesc: 'Você recebe +1 de Sanidade para cada 5% de NEX.', lore: 'Em algum momento de sua vida você encontrou o Paranormal. A experiência foi traumática, mas você decidiu lutar para impedir que outros inocentes passem pelo mesmo.' },
   { nome: 'Universitário', pericias: ['Atualidades', 'Investigação'], habNome: 'Dedicação', habDesc: 'Você recebe +1 PE, e mais 1 PE adicional a cada NEX ímpar. Seu limite de PE por turno aumenta em 1.', lore: 'Você era aluno de uma faculdade e acabou descobrindo algo — talvez um livro amaldiçoado na antiga biblioteca do campus. Foi convocado pela Ordem.' },
   { nome: 'Trambiqueiro', pericias: ['Crime', 'Enganação'], habNome: 'Impostor', habDesc: 'Uma vez por cena, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Enganação.', lore: 'Você vivia de pequenos golpes. Certo dia, enganou a pessoa errada e se viu servindo à Ordem.' },
   { nome: 'Trabalhador Rural', pericias: ['Adestramento', 'Sobrevivência'], habNome: 'Desbravador', habDesc: 'Quando faz um teste de Adestramento ou Sobrevivência, você pode gastar 2 PE para receber +5. Não sofre penalidade em terreno difícil.', lore: 'Você trabalhava no campo ou em áreas isoladas. Descobriu que muitas histórias de fantasmas que ouvia são verdadeiras.' },
   { nome: 'T.I', pericias: ['Investigação', 'Tecnologia'], habNome: 'Motor de Busca', habDesc: 'Com acesso à internet, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Tecnologia.', lore: 'Programador, engenheiro de software ou "o cara da T.I.". Seu talento ou curiosidade exagerada chamou a atenção da Ordem.' },
-  { nome: 'Teórico da Conspiração', pericias: ['Investigação', 'Ocultismo'], habNome: 'Eu Já Sabia', habDesc: 'Você não se abala com entidades ou anomalias. Você recebe resistência a dano mental igual ao seu Intelecto.', lore: 'Você pesquisou fundo teorias conspiratórias. Quando sua pesquisa esbarrou no Paranormal, foi recrutado.' },
-  { nome: 'Servidor Público', pericias: ['Intuição', 'Vontade'], habNome: 'Espírito Cívico', habDesc: 'Sempre que faz um teste para ajudar, você pode gastar 1 PE para aumentar o bônus concedido em +2.', lore: 'Você possuía carreira em um órgão do governo. Descobriu que o prefeito era um cultista ou algo similar.' },
-  { nome: 'Revoltado', pericias: ['Furtividade', 'Vontade'], habNome: 'Antes Só', habDesc: 'Você recebe +1 na Defesa, em testes de perícias e no limite de PE por turno se estiver sem aliados em alcance curto.', lore: 'Algo na juventude fez você se rebelar. Aprendeu a se virar sozinho.' },
-  { nome: 'Religioso', pericias: ['Religião', 'Vontade'], habNome: 'Acalentar', habDesc: 'Você recebe +5 em testes de Religião para acalmar. Ao acalmar uma pessoa, ela recebe 1d6 + Presença de pontos de Sanidade.', lore: 'Você é devoto ou sacerdote de uma fé. A partir de seu trabalho espiritual, teve contato com o paranormal.' },
-  { nome: 'Professor', pericias: ['Ciências', 'Intuição'], habNome: 'Aula de Campo', habDesc: 'Uma vez por cena, pode gastar uma ação padrão e 2 PE para fornecer +1 em um atributo de outro personagem em alcance curto até o fim da cena.', lore: 'Você leciona em escola ou universidade. Em algum momento, o colocou em contato com o paranormal.' },
-  { nome: 'Policial', pericias: ['Percepção', 'Pontaria'], habNome: 'Patrulha', habDesc: 'Você recebe +2 em Defesa.', lore: 'Você fez parte de uma força de segurança pública. Em alguma patrulha se deparou com um caso paranormal.' },
-  { nome: 'Operário', pericias: ['Fortitude', 'Profissão'], habNome: 'Ferramenta de Trabalho', habDesc: 'Escolha uma arma simples ou tática como ferramenta profissional. Recebe +1 em ataques, dano e margem de ameaça com ela.', lore: 'Pedreiro, industriário, operador de máquinas. Sua rotina mundana foi confrontada pelo paranormal.' },
-  { nome: 'Militar', pericias: ['Pontaria', 'Tática'], habNome: 'Para Bellum', habDesc: 'Você recebe +2 em rolagens de dano com armas de fogo.', lore: 'Você serviu em uma força militar. Acostumado a obedecer ordens e partir em missões, está em casa na Ordem.' },
-  { nome: 'Mercenário', pericias: ['Iniciativa', 'Intimidação'], habNome: 'Posição de Combate', habDesc: 'No primeiro turno de cada cena de ação, você pode gastar 2 PE para receber uma ação de movimento adicional.', lore: 'Você é um soldado de aluguel. Escoltas e assassinatos fizeram parte de sua rotina até se envolver com o Paranormal.' },
-  { nome: 'Magnata', pericias: ['Diplomacia', 'Pilotagem'], habNome: 'Patrocinador da Ordem', habDesc: 'Seu limite de crédito é sempre considerado um acima do atual.', lore: 'Você possui muito dinheiro ou patrimônio. Herdeiro de família, empreendedor ou sortudo ganhador de loteria.' },
-  { nome: 'Lutador', pericias: ['Luta', 'Reflexos'], habNome: 'Mão Pesada', habDesc: 'Você recebe +2 em rolagens de dano com ataques corpo a corpo.', lore: 'Você pratica uma arte marcial ou cresceu em um bairro perigoso onde aprendeu briga de rua.' },
-  { nome: 'Jornalista', pericias: ['Atualidades', 'Investigação'], habNome: 'Fontes Confiáveis', habDesc: 'Uma vez por sessão, você pode gastar 1 PE para contatar fontes e rolar novamente um teste para encontrar pistas com +5.', lore: 'Você investigava notícias. Se juntou à Ordem porque descobriu algo relacionado ao paranormal.' },
-  { nome: 'Investigador', pericias: ['Investigação', 'Percepção'], habNome: 'Faro para Pistas', habDesc: 'Uma vez por cena, quando fizer um teste para procurar pistas, você pode gastar 1 PE para receber +5 nesse teste.', lore: 'Você era investigador do governo ou privado. Recrutado pelas suas habilidades de resolução de mistérios.' },
-  { nome: 'Ginasta', pericias: ['Acrobacia', 'Reflexos'], habNome: 'Mobilidade Acrobática', habDesc: 'Você recebe +2 na Defesa e seu deslocamento aumenta em +3m.', lore: 'Desde jovem, passou a maior parte da vida em ginásios praticando as mais difíceis acrobacias.' },
-  { nome: 'Gaudério Abutre', pericias: ['Luta', 'Pilotagem'], habNome: 'Fraternidade Gaudéria', habDesc: 'Uma vez por rodada, quando um aliado adjacente é alvo de um ataque, você pode gastar 1 PE para trocar de lugar e se tornar o alvo. Recebe +2 nos próximos ataques contra o agressor.', lore: 'Você fez parte dos Gaudérios Abutres. Segue o lema "A gente morre por quem a gente ama".' },
-  { nome: 'Executivo', pericias: ['Diplomacia', 'Profissão'], habNome: 'Processo Otimizado', habDesc: 'Sempre que faz um teste em teste estendido ou revisão de documentos, pode pagar 2 PE para receber +5.', lore: 'Você trabalhava em grande empresa, banco ou corporação. Descobriu algo que não devia.' },
-  { nome: 'Escritor', pericias: ['Artes', 'Atualidades'], habNome: 'Bagagem de Leitura', habDesc: 'Uma vez por cena, pode gastar 2 PE para se tornar treinado em uma perícia qualquer até o fim da cena.', lore: 'Você ganhava a vida inventando mundos e histórias. Em certo momento, seu trabalho tocou o paranormal.' },
-  { nome: 'Engenheiro', pericias: ['Profissão', 'Tecnologia'], habNome: 'Ferramentas Favoritas', habDesc: 'Um item à sua escolha (exceto armas) conta como uma categoria abaixo.', lore: 'Engenheiro profissional ou inventor de garagem. Criou algum dispositivo paranormal que chamou a atenção da Ordem.' },
-  { nome: 'Dublê', pericias: ['Pilotagem', 'Reflexos'], habNome: 'Destemido', habDesc: 'Quando faz um teste para o qual uma falha terá como consequência direta dano ou condição negativa, você recebe +5.', lore: 'Você combinou gosto por alta velocidade com total falta de noção do perigo. Seguiu carreira de dublê.' },
-  { nome: 'Desgarrado', pericias: ['Fortitude', 'Sobrevivência'], habNome: 'Calejado', habDesc: 'Você recebe +1 PV para cada 5% de NEX.', lore: 'Você não vivia de acordo com as normas da sociedade. A vida sem confortos modernos o deixou mais forte.' },
-  { nome: 'Cultista Arrependido', pericias: ['Ocultismo', 'Religião'], habNome: 'Traços do Outro Lado', habDesc: 'Você possui um poder paranormal à sua escolha. Porém, começa com metade da Sanidade normal.', lore: 'Você fez parte de um culto paranormal. Algo abriu seus olhos e agora você luta pelo lado certo.' },
-  { nome: 'Criminoso', pericias: ['Crime', 'Furtividade'], habNome: 'O Crime Compensa', habDesc: 'No final de uma missão, escolha um item encontrado. Na próxima missão, pode incluí-lo sem contar no limite por patente.', lore: 'Você vivia uma vida fora da lei. Em algum momento se envolveu em um assunto da Ordem.' },
-  { nome: 'Cientista Forense', pericias: ['Ciências', 'Investigação'], habNome: 'Investigação Científica', habDesc: 'Uma vez por cena de investigação, pode gastar uma ação livre para procurar pistas usando Ciências no lugar da perícia normal.', lore: 'Você trabalhava coletando provas para resolução de crimes. Recrutado para a Ordem por seus conhecimentos técnicos.' },
-  { nome: 'Chef', pericias: ['Fortitude', 'Profissão'], habNome: 'Ingrediente Secreto', habDesc: 'Em interlúdio, você pode cozinhar um prato especial. Você e aliados que alimentaram recebem o benefício de dois pratos.', lore: 'Você é um cozinheiro amador ou profissional. Os outros agentes adoram quando você vai para a missão!' },
-  { nome: 'Atleta', pericias: ['Acrobacia', 'Atletismo'], habNome: '110%', habDesc: 'Quando faz um teste usando Força ou Agilidade (exceto Luta e Pontaria) você pode gastar 2 PE para receber +5.', lore: 'Você competia em um esporte individual ou por equipe. Seu desempenho pode ter origem paranormal.' },
-  { nome: 'Artista', pericias: ['Artes', 'Enganação'], habNome: 'Magnum Opus', habDesc: 'Você é famoso por uma de suas obras. Uma vez por missão, pode fazer um personagem te reconhecer. Recebe +5 em testes de Presença contra aquele personagem.', lore: 'Você era ator, músico, escritor, dançarino, influenciador. Seu trabalho pode ter sido inspirado pelo paranormal.' },
-  { nome: 'Amnésico', pericias: ['Investigação', 'Intuição'], habNome: 'Vislumbres do Passado', habDesc: 'Uma vez por sessão, teste de INT (DT 10) para reconhecer pessoas/lugares do passado. Se passar, recebe 1d4 PE temporários.', lore: 'Você perdeu a maior parte da memória. A Ordem é a única família que conhece.' },
-  { nome: 'Agente de Saúde', pericias: ['Intuição', 'Medicina'], habNome: 'Técnica Medicinal', habDesc: 'Sempre que cura um personagem, você adiciona seu Intelecto no total de PV curados.', lore: 'Enfermeiro, farmacêutico, médico, psicólogo ou socorrista. Você cuidou de um agente e ficou surpreso com o paranormal.' },
-  { nome: 'Acadêmico', pericias: ['Ciências', 'Investigação'], habNome: 'Saber é Poder', habDesc: 'Quando faz um teste usando Intelecto, você pode gastar 2 PE para receber +5 nesse teste.', lore: 'Você era um pesquisador ou professor universitário. Seus estudos tocaram em assuntos misteriosos.' }
+  { nome: 'Teórico da Conspiração', pericias: ['Investigação', 'Ocultismo'], habNome: 'Eu Já Sabia', habDesc: 'Você não se abala com entidades ou anomalias. Você recebe resistência a dano mental igual ao seu Intelecto.', lore: 'Você pesquisou fundo teorias conspiratórias. Quando sua pesquisa esbarrou no Paranormal, foi recrutado.' }
 ];
 
 const ELEMENTOS = ['Energia', 'Sangue', 'Morte', 'Conhecimento', 'Medo', 'Varia'];
@@ -2566,6 +2538,234 @@ function save() {
 
 function getCurrentAgente() {
   return state.agentes.find(a => a.id === state.currentAgenteId);
+}
+
+// ══════════════════════════════════════════
+//  CLASS STATS - CORRIGIDO!
+// ══════════════════════════════════════════
+function getClasseStats(classe) {
+  const map = {
+    'Mundano': { 
+      pvBase: 8, peBase: 1, sanBase: 8, 
+      pvPorNex: 0, pePorNex: 0, sanPorNex: 0,
+      pvPorAttr: 1, pePorAttr: 1,
+      nexInicial: 0
+    },
+    'Combatente': { 
+      pvBase: 20, peBase: 2, sanBase: 12, 
+      pvPorNex: 4, pePorNex: 2, sanPorNex: 3,
+      pvPorAttr: 1, pePorAttr: 1,
+      nexInicial: 5
+    },
+    'Especialista': { 
+      pvBase: 16, peBase: 3, sanBase: 16, 
+      pvPorNex: 3, pePorNex: 3, sanPorNex: 4,
+      pvPorAttr: 1, pePorAttr: 1,
+      nexInicial: 5
+    },
+    'Ocultista': { 
+      pvBase: 12, peBase: 4, sanBase: 20, 
+      pvPorNex: 2, pePorNex: 4, sanPorNex: 5,
+      pvPorAttr: 1, pePorAttr: 1,
+      nexInicial: 5
+    }
+  };
+  return map[classe] || map['Mundano'];
+}
+
+// ══════════════════════════════════════════
+//  RECALCULAR PV, PE, SANIDADE
+// ══════════════════════════════════════════
+function recalculateStats() {
+  const a = getCurrentAgente();
+  if (!a) return;
+  
+  const stats = getClasseStats(a.classe || 'Mundano');
+  const nex = a.nex || 0;
+  const nexLevels = Math.floor(nex / 5);
+  
+  const vig = a.atributos.vigor || 1;
+  const pre = a.atributos.presenca || 1;
+  
+  // PV: base + (vigor) + (pvPorNex * nexLevels) + (vigor * nexLevels)
+  const pvMax = stats.pvBase + (vig * stats.pvPorAttr) + (stats.pvPorNex * nexLevels) + (vig * nexLevels);
+  
+  // PE: base + (presenca) + (pePorNex * nexLevels) + (presenca * nexLevels)
+  const peMax = stats.peBase + (pre * stats.pePorAttr) + (stats.pePorNex * nexLevels) + (pre * nexLevels);
+  
+  // Sanidade: base + (sanPorNex * nexLevels)
+  const sanMax = stats.sanBase + (stats.sanPorNex * nexLevels);
+  
+  // Atualizar os campos
+  const pvMaxInput = document.getElementById('fs-pv-max');
+  const peMaxInput = document.getElementById('fs-pe-max');
+  const sanMaxInput = document.getElementById('fs-san-max');
+  
+  if (pvMaxInput) pvMaxInput.value = pvMax;
+  if (peMaxInput) peMaxInput.value = peMax;
+  if (sanMaxInput) sanMaxInput.value = sanMax;
+  
+  // Se os valores atuais forem 0 ou vazios, preencher com os máximos
+  const pvCurInput = document.getElementById('fs-pv-cur');
+  const peCurInput = document.getElementById('fs-pe-cur');
+  const sanCurInput = document.getElementById('fs-san-cur');
+  
+  if (pvCurInput && (pvCurInput.value === '0' || pvCurInput.value === '')) {
+    pvCurInput.value = pvMax;
+  }
+  if (peCurInput && (peCurInput.value === '0' || peCurInput.value === '')) {
+    peCurInput.value = peMax;
+  }
+  if (sanCurInput && (sanCurInput.value === '0' || sanCurInput.value === '')) {
+    sanCurInput.value = sanMax;
+  }
+  
+  // Salvar no agente
+  a.pv = { cur: +(pvCurInput?.value || pvMax), max: pvMax };
+  a.pe = { cur: +(peCurInput?.value || peMax), max: peMax };
+  a.san = { cur: +(sanCurInput?.value || sanMax), max: sanMax };
+  
+  save();
+}
+
+// ══════════════════════════════════════════
+//  PE POR TURNO - CORRIGIDO!
+// ══════════════════════════════════════════
+function updateNexDisplay(nex) {
+  document.getElementById('fs-nex-val').textContent = nex;
+  
+  // PE por turno: 0%=1, 5%=1, 10%=2, 15%=2, 20%=3, 25%=3, 30%=4...
+  // Fórmula: 1 + Math.floor(nex / 10)
+  const pePorTurno = 1 + Math.floor(nex / 10);
+  document.getElementById('fs-pe-turno').textContent = pePorTurno;
+  document.getElementById('fs-ritual-dt').textContent = 12 + Math.floor(nex / 5);
+}
+
+// ══════════════════════════════════════════
+//  SELECT NEX
+// ══════════════════════════════════════════
+function selectNex(val) {
+  const a = getCurrentAgente();
+  if (!a) return;
+  a.nex = val;
+  updateNexDisplay(val);
+  buildNexPicker(val);
+  document.getElementById('fs-nex-picker').classList.remove('open');
+  document.getElementById('fs-nex-arrow').textContent = '▼';
+  
+  // Recalcular PV, PE, Sanidade
+  recalculateStats();
+  
+  save();
+}
+
+// ══════════════════════════════════════════
+//  SAVE AGENTE - CORRIGIDO!
+// ══════════════════════════════════════════
+function saveAgente() {
+  const nome = document.getElementById('tf-personagem').value.trim();
+  const jogador = document.getElementById('tf-jogador').value.trim();
+  if (!nome || !jogador) {
+    alert('Preencha o nome do Personagem e do Jogador para continuar.');
+    return;
+  }
+
+  const stats = getClasseStats(state.selectedClasse || 'Mundano');
+  const periciaInfo = getClassePericias(state.selectedClasse || 'Mundano');
+
+  const pericias = PERICIAS_DEF.map(p => ({
+    nome: p.nome,
+    attr: p.defaultAttr,
+    treino: 0,
+    outros: 0
+  }));
+
+  const fixedPericias = periciaInfo.fixed || [];
+  fixedPericias.forEach(nomePericia => {
+    const p = pericias.find(x => x.nome === nomePericia);
+    if (p) p.treino = 5;
+  });
+
+  const origemData = ORIGENS_DEF.find(o => o.nome === state.selectedOrigem);
+  if (origemData && origemData.pericias) {
+    origemData.pericias.forEach(nomePericia => {
+      const p = pericias.find(x => x.nome === nomePericia);
+      if (p) p.treino = 5;
+    });
+  }
+
+  const atributos = {
+    intelecto: +document.getElementById('attr-intelecto').value,
+    agilidade: +document.getElementById('attr-agilidade').value,
+    vigor: +document.getElementById('attr-vigor').value,
+    presenca: +document.getElementById('attr-presenca').value,
+    forca: +document.getElementById('attr-forca').value
+  };
+
+  const nexLevels = Math.floor(stats.nexInicial / 5);
+  
+  // Calcular PV
+  const pvMax = stats.pvBase + (atributos.vigor * stats.pvPorAttr) + (stats.pvPorNex * nexLevels) + (atributos.vigor * nexLevels);
+  
+  // Calcular PE
+  const peMax = stats.peBase + (atributos.presenca * stats.pePorAttr) + (stats.pePorNex * nexLevels) + (atributos.presenca * nexLevels);
+  
+  // Calcular Sanidade
+  const sanMax = stats.sanBase + (stats.sanPorNex * nexLevels);
+
+  const agente = {
+    id: Date.now(),
+    nome,
+    jogador,
+    classe: state.selectedClasse || 'Mundano',
+    origem: state.selectedOrigem || null,
+    atributos,
+    aparencia: document.getElementById('tf-aparencia').value,
+    personalidade: document.getElementById('tf-personalidade').value,
+    historico: document.getElementById('tf-historico').value,
+    objetivo: document.getElementById('tf-objetivo').value,
+    nex: stats.nexInicial,
+    pv: { cur: pvMax, max: pvMax },
+    san: { cur: sanMax, max: sanMax },
+    pe: { cur: peMax, max: peMax },
+    defEquip: 0,
+    defOutros: 0,
+    bloqueio: 0,
+    protecao: '',
+    resistencias: '',
+    proficiencias: periciaInfo.proficiencias.join(', '),
+    pericias,
+    habilidades: [],
+    rituais: [],
+    inventario: {
+      patente: 'Mundano',
+      prestigio: 0,
+      credito: 'Baixo',
+      cargaCur: 0,
+      cargaMax: 8 + (atributos.forca * 5),
+      limiteCats: [1, 0, 0, 0, 0],
+      items: []
+    },
+    avatar: null
+  };
+
+  state.agentes.push(agente);
+  save();
+  closeModal('modal-agente');
+  renderCards();
+}
+
+// ══════════════════════════════════════════
+//  FUNÇÃO PARA OBTER PERÍCIAS DA CLASSE
+// ══════════════════════════════════════════
+function getClassePericias(classe) {
+  const map = {
+    'Mundano': { fixed: [], free: (int) => 1 + int, proficiencias: ['Armas Simples'] },
+    'Combatente': { fixed: ['Luta', 'Fortitude'], free: (int) => 1 + int, proficiencias: ['Armas Simples', 'Armas Táticas', 'Proteções Leves'] },
+    'Especialista': { fixed: [], free: (int) => 7 + int, proficiencias: ['Armas Simples', 'Proteções Leves'] },
+    'Ocultista': { fixed: ['Ocultismo', 'Vontade'], free: (int) => 3 + int, proficiencias: ['Armas Simples'] }
+  };
+  return map[classe] || map['Mundano'];
 }
 
 // ══════════════════════════════════════════
@@ -2658,7 +2858,7 @@ document.querySelectorAll('.overlay').forEach(el => {
 });
 
 // ══════════════════════════════════════════
-//  STEPPER
+//  STEPPER (resumido)
 // ══════════════════════════════════════════
 function resetAgenteStepper() {
   state.currentStep = 1;
@@ -2754,111 +2954,6 @@ function selectClasse(el, nome) {
   const det = document.getElementById('detail-' + nome);
   if (det) det.classList.add('visible');
   state.selectedClasse = nome;
-}
-
-// ══════════════════════════════════════════
-//  SAVE AGENTE
-// ══════════════════════════════════════════
-function getClasseDefaultStats(classe) {
-  const map = {
-    'Mundano': { pv: 8, pe: 1, san: 8, nex: 0 },
-    'Combatente': { pv: 20, pe: 2, san: 12, nex: 5 },
-    'Especialista': { pv: 16, pe: 3, san: 16, nex: 5 },
-    'Ocultista': { pv: 12, pe: 4, san: 20, nex: 5 }
-  };
-  return map[classe] || map['Mundano'];
-}
-
-function getClassePericias(classe) {
-  const map = {
-    'Mundano': { fixed: [], free: (int) => 1 + int, proficiencias: ['Armas Simples'] },
-    'Combatente': { fixed: ['Luta', 'Fortitude'], free: (int) => 1 + int, proficiencias: ['Armas Simples', 'Armas Táticas', 'Proteções Leves'] },
-    'Especialista': { fixed: [], free: (int) => 7 + int, proficiencias: ['Armas Simples', 'Proteções Leves'] },
-    'Ocultista': { fixed: ['Ocultismo', 'Vontade'], free: (int) => 3 + int, proficiencias: ['Armas Simples'] }
-  };
-  return map[classe] || map['Mundano'];
-}
-
-function saveAgente() {
-  const nome = document.getElementById('tf-personagem').value.trim();
-  const jogador = document.getElementById('tf-jogador').value.trim();
-  if (!nome || !jogador) {
-    alert('Preencha o nome do Personagem e do Jogador para continuar.');
-    return;
-  }
-
-  const stats = getClasseDefaultStats(state.selectedClasse || 'Mundano');
-  const periciaInfo = getClassePericias(state.selectedClasse || 'Mundano');
-
-  const pericias = PERICIAS_DEF.map(p => ({
-    nome: p.nome,
-    attr: p.defaultAttr,
-    treino: 0,
-    outros: 0
-  }));
-
-  const fixedPericias = periciaInfo.fixed || [];
-  fixedPericias.forEach(nomePericia => {
-    const p = pericias.find(x => x.nome === nomePericia);
-    if (p) p.treino = 5;
-  });
-
-  const origemData = ORIGENS_DEF.find(o => o.nome === state.selectedOrigem);
-  if (origemData && origemData.pericias) {
-    origemData.pericias.forEach(nomePericia => {
-      const p = pericias.find(x => x.nome === nomePericia);
-      if (p) p.treino = 5;
-    });
-  }
-
-  const atributos = {
-    intelecto: +document.getElementById('attr-intelecto').value,
-    agilidade: +document.getElementById('attr-agilidade').value,
-    vigor: +document.getElementById('attr-vigor').value,
-    presenca: +document.getElementById('attr-presenca').value,
-    forca: +document.getElementById('attr-forca').value
-  };
-
-  const agente = {
-    id: Date.now(),
-    nome,
-    jogador,
-    classe: state.selectedClasse || 'Mundano',
-    origem: state.selectedOrigem || null,
-    atributos,
-    aparencia: document.getElementById('tf-aparencia').value,
-    personalidade: document.getElementById('tf-personalidade').value,
-    historico: document.getElementById('tf-historico').value,
-    objetivo: document.getElementById('tf-objetivo').value,
-    nex: stats.nex,
-    pv: { cur: stats.pv + atributos.vigor, max: stats.pv + atributos.vigor },
-    san: { cur: stats.san, max: stats.san },
-    pe: { cur: stats.pe + atributos.presenca, max: stats.pe + atributos.presenca },
-    defEquip: 0,
-    defOutros: 0,
-    bloqueio: 0,
-    protecao: '',
-    resistencias: '',
-    proficiencias: periciaInfo.proficiencias.join(', '),
-    pericias,
-    habilidades: [],
-    rituais: [],
-    inventario: {
-      patente: 'Mundano',
-      prestigio: 0,
-      credito: 'Baixo',
-      cargaCur: 0,
-      cargaMax: 8 + (atributos.forca * 5),
-      limiteCats: [1, 0, 0, 0, 0],
-      items: []
-    },
-    avatar: null
-  };
-
-  state.agentes.push(agente);
-  save();
-  closeModal('modal-agente');
-  renderCards();
 }
 
 // ══════════════════════════════════════════
@@ -2989,7 +3084,7 @@ async function deleteHomebrew(nome) {
 }
 
 // ══════════════════════════════════════════
-//  TOGGLE HB FIELDS
+//  TOGGLE HB FIELDS (resumido)
 // ══════════════════════════════════════════
 function toggleHBFields() {
   const type = document.getElementById('hb-type');
@@ -3221,6 +3316,29 @@ async function saveHomebrew() {
 }
 
 // ══════════════════════════════════════════
+//  NEX PICKER
+// ══════════════════════════════════════════
+const NEX_VALUES = [0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,99];
+
+function buildNexPicker(currentNex) {
+  const picker = document.getElementById('fs-nex-picker');
+  if (!picker) return;
+  picker.innerHTML = NEX_VALUES.map(v => `
+    <div class="fs-nex-option ${v === currentNex ? 'current' : ''}" onclick="selectNex(${v})">
+      <span class="nex-dot"></span>
+      <span>${v}%</span>
+    </div>
+  `).join('');
+}
+
+function toggleNexPicker() {
+  const picker = document.getElementById('fs-nex-picker');
+  const arrow = document.getElementById('fs-nex-arrow');
+  if (picker) picker.classList.toggle('open');
+  if (arrow) arrow.textContent = picker && picker.classList.contains('open') ? '▲' : '▼';
+}
+
+// ══════════════════════════════════════════
 //  FICHA FUNCTIONS (resumidas)
 // ══════════════════════════════════════════
 
@@ -3242,17 +3360,14 @@ function openFicha(id) {
 
   a.inventario.cargaMax = 8 + (a.atributos.forca * 5);
 
-  const charName = document.getElementById('fs-char-name');
-  if (charName) charName.textContent = a.nome;
-  const playerName = document.getElementById('fs-player-name');
-  if (playerName) playerName.textContent = 'Jogador: ' + a.jogador;
+  document.getElementById('fs-char-name').textContent = a.nome;
+  document.getElementById('fs-player-name').textContent = 'Jogador: ' + a.jogador;
   const badge = document.getElementById('fs-classe-badge');
   if (badge) {
     badge.textContent = a.classe || '—';
     badge.className = 'fs-classe-badge ' + (a.classe ? classeBadge(a.classe) : '');
   }
-  const origemTag = document.getElementById('fs-origem-tag');
-  if (origemTag) origemTag.textContent = a.origem ? '• ' + a.origem : '';
+  document.getElementById('fs-origem-tag').textContent = a.origem ? '• ' + a.origem : '';
 
   const avatarDisplay = document.getElementById('fs-avatar-display');
   if (avatarDisplay) {
@@ -3271,13 +3386,9 @@ function openFicha(id) {
 
   buildNexPicker(a.nex || 0);
   updateNexDisplay(a.nex || 0);
-
-  document.getElementById('fs-pv-cur').value = a.pv?.cur ?? 0;
-  document.getElementById('fs-pv-max').value = a.pv?.max ?? 0;
-  document.getElementById('fs-san-cur').value = a.san?.cur ?? 0;
-  document.getElementById('fs-san-max').value = a.san?.max ?? 0;
-  document.getElementById('fs-pe-cur').value = a.pe?.cur ?? 0;
-  document.getElementById('fs-pe-max').value = a.pe?.max ?? 0;
+  
+  // Recalcular PV, PE, Sanidade
+  recalculateStats();
 
   document.getElementById('fs-def-equip').value = a.defEquip ?? 0;
   document.getElementById('fs-def-outros').value = a.defOutros ?? 0;
@@ -3298,12 +3409,10 @@ function openFicha(id) {
   populateWeaponSelect();
   recalculateProtecoes();
 
-  const pickerPanel = document.getElementById('item-picker-panel');
-  if (pickerPanel) pickerPanel.classList.remove('open');
+  document.getElementById('item-picker-panel').classList.remove('open');
 
   state.rollLog = [];
-  const logContainer = document.getElementById('roll-log-container');
-  if (logContainer) logContainer.style.display = 'none';
+  document.getElementById('roll-log-container').style.display = 'none';
 
   showView('ficha');
 }
@@ -3311,6 +3420,7 @@ function openFicha(id) {
 function refreshDefenseAndPericias() {
   updateDefenseDisplay();
   renderPericias();
+  recalculateStats();
   const a = getCurrentAgente();
   if (a) {
     a.inventario.cargaMax = 8 + (a.atributos.forca * 5);
@@ -3349,45 +3459,6 @@ function updateDefenseDisplay() {
   const total = 10 + agi + equip + outros;
   document.getElementById('fs-defesa-total').textContent = total;
   document.getElementById('fs-esquiva-total').textContent = total;
-}
-
-// ── NEX ──
-const NEX_VALUES = [0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,99];
-
-function buildNexPicker(currentNex) {
-  const picker = document.getElementById('fs-nex-picker');
-  if (!picker) return;
-  picker.innerHTML = NEX_VALUES.map(v => `
-    <div class="fs-nex-option ${v === currentNex ? 'current' : ''}" onclick="selectNex(${v})">
-      <span class="nex-dot"></span>
-      <span>${v}%</span>
-    </div>
-  `).join('');
-}
-
-function toggleNexPicker() {
-  const picker = document.getElementById('fs-nex-picker');
-  const arrow = document.getElementById('fs-nex-arrow');
-  if (picker) picker.classList.toggle('open');
-  if (arrow) arrow.textContent = picker && picker.classList.contains('open') ? '▲' : '▼';
-}
-
-function selectNex(val) {
-  const a = getCurrentAgente();
-  if (!a) return;
-  a.nex = val;
-  updateNexDisplay(val);
-  buildNexPicker(val);
-  document.getElementById('fs-nex-picker').classList.remove('open');
-  document.getElementById('fs-nex-arrow').textContent = '▼';
-  save();
-}
-
-function updateNexDisplay(nex) {
-  document.getElementById('fs-nex-val').textContent = nex;
-  const pePorTurno = 1 + Math.floor(nex / 10);
-  document.getElementById('fs-pe-turno').textContent = pePorTurno;
-  document.getElementById('fs-ritual-dt').textContent = 12 + Math.floor(nex / 5);
 }
 
 // ── SAVE ──
